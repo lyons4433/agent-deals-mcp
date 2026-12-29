@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Sitemap skeleton for the Agent Deals Portal public site.
+
+  Before use:
+  - Replace YOUR-DOMAIN with the real domain.
+  - Replace each <lastmod> value with the time that page's prices
+    were actually last checked, in ISO 8601 with timezone
+    (for example 2026-12-28T08:29:32+00:00). Keep lastmod honest:
+    engines use it to prioritise recrawling and discount sites
+    whose dates do not match real changes.
+  - One <url> per tracked product, canonical URL only (no tracking
+    parameters). Add a <url> when a product is added to the
+    catalog; remove it when a product is removed.
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://YOUR-DOMAIN/products/sony-wh-1000xm5-wireless-headphones</loc>
+    <lastmod>YYYY-MM-DDThh:mm:ss+00:00</lastmod>
+  </url>
+  <url>
+    <loc>https://YOUR-DOMAIN/products/apple-airpods-pro-3</loc>
+    <lastmod>YYYY-MM-DDThh:mm:ss+00:00</lastmod>
+  </url>
+  <url>
+    <loc>https://YOUR-DOMAIN/products/instant-pot-duo-7-in-1-pressure-cooker-6-quart</loc>
+    <lastmod>YYYY-MM-DDThh:mm:ss+00:00</lastmod>
+  </url>
+  <url>
+    <loc>https://YOUR-DOMAIN/products/ninja-doublestack-xl-10-qt-air-fryer-sl401</loc>
+    <lastmod>YYYY-MM-DDThh:mm:ss+00:00</lastmod>
+  </url>
+</urlset>
