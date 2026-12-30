@@ -1,1 +1,17 @@
-{"$schema":"https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json","description":"Price comparison for a tracked product catalog: screened retail and eBay offers with check times.","name":"io.github.lyons4433/agent-deals","remotes":[{"type":"streamable-http","url":"https://agent-deals.lyons4433.workers.dev/mcp"}],"repository":{"source":"github","url":"https://github.com/lyons4433/agent-deals-mcp"},"title":"Agent Deals","version":"0.1.0"}
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json",
+  "description": "Price comparison for a tracked product catalog: screened retail and eBay offers with check times.",
+  "name": "io.github.lyons4433/agent-deals",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://agent-deals.lyons4433.workers.dev/mcp"
+    }
+  ],
+  "repository": {
+    "source": "github",
+    "url": "https://github.com/lyons4433/agent-deals-mcp"
+  },
+  "title": "ManeDeals",
+  "version": "0.1.1"
+}

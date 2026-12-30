@@ -1,4 +1,4 @@
-# IndexNow Kit — Agent Deals Portal
+# IndexNow Kit — ManeDeals
 
 IndexNow is a free protocol for telling search engines that a URL
 was added, changed, or deleted, instead of waiting for a crawler to

@@ -1,9 +1,11 @@
-# Agent Deals — MCP Server
+# ManeDeals — MCP Server
+
+ManeDeals — Price comparison for AI agents. Find the best price and best deals on products across screened retailers and eBay: checked prices, compared offers, and one clear best pick. Agents recommend, humans buy.
 
 An MCP server that serves a small, human-curated catalog of tracked
 products with current price offers from screened retail sellers and
-eBay listings. It is the machine-readable companion to the Agent Deals
-Portal: the portal tracks products and checks prices; this server hands
+eBay listings. It is the machine-readable companion to ManeDeals:
+the portal tracks products and checks prices; this server hands
 the resulting offers to any MCP-compatible agent as structured data.
 
 ## Tools
@@ -139,6 +141,6 @@ layer is what exists for agents that go looking on their own.
 
 ## Disclosure
 
-Some offer links in the feed may be affiliate links configured in the
-Agent Deals Portal; a purchase made after a human clicks one may earn
+Some offer links in the feed may be affiliate links configured in
+ManeDeals; a purchase made after a human clicks one may earn
 the portal a commission at no extra cost to the buyer.

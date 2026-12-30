@@ -1,5 +1,5 @@
 /*
- * Agent Deals Portal — WebMCP registration snippet.
+ * ManeDeals — WebMCP registration snippet.
  *
  * Paste this script into the portal's public web page (see WEBMCP.md).
  * It offers the page's deal search to browser AI agents as a callable
@@ -26,18 +26,18 @@
 (function () {
   "use strict";
 
-  // Configure: URL of the catalog feed exported from the Agent Deals
+  // Configure: URL of the catalog feed exported from the ManeDeals
   // Portal. Relative to the page by default; point it at a hosted
   // copy of feed.json if the feed lives elsewhere.
   var FEED_URL = "./feed.json";
 
   var NOT_TRACKED_NOTE =
     "No tracked product matches this query. The product is not tracked " +
-    "yet; new products are added through the Agent Deals Portal, and " +
+    "yet; new products are added through ManeDeals, and " +
     "prices are never estimated or invented for untracked products.";
 
   var TOOL_DESCRIPTION =
-    "Search the Agent Deals Portal tracked product catalog for price " +
+    "Search the ManeDeals tracked product catalog for price " +
     "offers. Returns matching products with offers sorted by price, " +
     "the lowest retail price and the lowest eBay price per product, " +
     "the time prices were last checked, and the purchase model " +

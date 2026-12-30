@@ -1,4 +1,4 @@
-# Launch Checklist — Agent Deals MCP Server
+# Launch Checklist — ManeDeals MCP Server
 
 Everything in this package is built and tested. The remaining steps
 need free accounts held by the owner personally; each is marked
@@ -10,7 +10,7 @@ ChatGPT plugin submission is intentionally out of scope for now.
 
 - [x] MCP server (`server.py`) with `search_deals`, `list_products`,
       and `get_feed` tools, read-only, streamable HTTP transport.
-- [x] Catalog snapshot (`feed.json`) exported from the Agent Deals
+- [x] Catalog snapshot (`feed.json`) exported from the ManeDeals
       Portal — screened retail offers plus eBay listings, tracking
       parameters stripped from eBay URLs.
 - [x] `Dockerfile` for a Hugging Face Spaces Docker deploy.

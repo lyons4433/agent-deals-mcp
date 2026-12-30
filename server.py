@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Agent Deals Portal MCP server.
+"""ManeDeals MCP server.
 
 Serves a small, human-curated catalog of tracked products with price
 offers from screened retail sellers and eBay listings. Purchase model:
@@ -33,7 +33,7 @@ PORT = int(os.environ.get("PORT", "7860"))
 
 NOT_TRACKED_NOTE = (
     "No tracked product matches this query. The product is not tracked "
-    "yet; new products are added through the Agent Deals Portal, and "
+    "yet; new products are added through ManeDeals, and "
     "prices are never estimated or invented for untracked products."
 )
 

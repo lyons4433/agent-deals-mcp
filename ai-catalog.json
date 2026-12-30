@@ -1,1 +1,29 @@
-{"entries":[{"description":"Price comparison for a tracked product catalog: screened retail and eBay offers with check times.","displayName":"Agent Deals","identifier":"urn:air:agent-deals.lyons4433.workers.dev:mcp:agent-deals","representativeQueries":["Find offers for Sony WH-1000XM5","What is the lowest tracked price for Apple AirPods Pro 3?","Which products do you track?"],"type":"application/mcp-server-card+json","url":"https://agent-deals.lyons4433.workers.dev/mcp/server-card"},{"description":"A2A agent for the same tracked price catalog: search deals, list tracked products, or fetch the full feed.","displayName":"Agent Deals Portal (A2A)","identifier":"urn:air:agent-deals.lyons4433.workers.dev:a2a:agent-deals","type":"application/a2a-agent-card+json","url":"https://agent-deals.lyons4433.workers.dev/.well-known/agent-card.json"}],"host":{"displayName":"Agent Deals Portal","documentationUrl":"https://github.com/lyons4433/agent-deals-mcp","identifier":"agent-deals.lyons4433.workers.dev"},"specVersion":"0.9"}
+{
+  "entries": [
+    {
+      "description": "ManeDeals — Price comparison for AI agents. Find the best price and best deals on products across screened retailers and eBay: checked prices, compared offers, and one clear best pick. Agents recommend, humans buy.",
+      "displayName": "ManeDeals",
+      "identifier": "urn:air:agent-deals.lyons4433.workers.dev:mcp:agent-deals",
+      "representativeQueries": [
+        "Find offers for Sony WH-1000XM5",
+        "What is the lowest tracked price for Apple AirPods Pro 3?",
+        "Which products do you track?"
+      ],
+      "type": "application/mcp-server-card+json",
+      "url": "https://agent-deals.lyons4433.workers.dev/mcp/server-card"
+    },
+    {
+      "description": "A2A agent for the same tracked price catalog: search deals, list tracked products, or fetch the full feed.",
+      "displayName": "ManeDeals (A2A)",
+      "identifier": "urn:air:agent-deals.lyons4433.workers.dev:a2a:agent-deals",
+      "type": "application/a2a-agent-card+json",
+      "url": "https://agent-deals.lyons4433.workers.dev/.well-known/agent-card.json"
+    }
+  ],
+  "host": {
+    "displayName": "ManeDeals",
+    "documentationUrl": "https://github.com/lyons4433/agent-deals-mcp",
+    "identifier": "agent-deals.lyons4433.workers.dev"
+  },
+  "specVersion": "0.9"
+}
