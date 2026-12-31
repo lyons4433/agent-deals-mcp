@@ -5,7 +5,7 @@
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://agent-deals.lyons4433.workers.dev/mcp"
+      "url": "https://manedeals.com/mcp"
     }
   ],
   "repository": {

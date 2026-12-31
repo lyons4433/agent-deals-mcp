@@ -2,11 +2,15 @@
 
 ManeDeals — Price comparison for AI agents. Find the best price and best deals on products across screened retailers and eBay: checked prices, compared offers, and one clear best pick. Agents recommend, humans buy.
 
+**Website:** https://manedeals.com — the human-facing price board.
+**Listed on mcpservers.org:** https://mcpservers.org/servers/lyons4433/agent-deals-mcp
+
 An MCP server that serves a small, human-curated catalog of tracked
 products with current price offers from screened retail sellers and
-eBay listings. It is the machine-readable companion to ManeDeals:
-the portal tracks products and checks prices; this server hands
-the resulting offers to any MCP-compatible agent as structured data.
+eBay listings. It is the machine-readable companion to the ManeDeals
+website: ManeDeals tracks products and checks prices daily; this
+server hands the resulting offers to any MCP-compatible agent as
+structured data.
 
 ## Tools
 
@@ -15,8 +19,10 @@ the resulting offers to any MCP-compatible agent as structured data.
 | `search_deals` | `query` (string) | Products matching the query, offers sorted by price ascending, lowest retail price, lowest eBay price, last-checked timestamps, and the purchase model text. Untracked products return an empty match list with a note — prices are never estimated or invented. |
 | `list_products` | — | Every tracked product: name, brand, category, lowest retail price, lowest eBay price. |
 | `get_feed` | — | The full catalog feed, exactly as stored in `feed.json`. |
+| `track_product` | `query` (string, required); `brand`, `note`, `email` (optional) | Requests that a product not yet in the catalog be tracked. The request is queued — nothing is added instantly — and screened during the daily price check; if screened retail and eBay offers are found, the product is added (up to 200 tracked products). Returns `already_tracked`, `already_requested`, or `queued`. An optional email is used for exactly one notification if the product is added, and then deleted; no confirmation email is sent when the request is queued. |
 
-All three tools are read-only.
+The first three tools are read-only. `track_product` is the one
+write: it queues a tracking request and changes nothing else.
 
 ## Purchase model
 
@@ -35,28 +41,39 @@ never scrapes merchant pages, and never completes a checkout.
   from listing URLs.
 - Every price carries a `lastCheckedAt` timestamp. Treat prices as
   checked-at-that-time, not live quotes.
-- The server reads `feed.json`, a snapshot exported from the Agent
-  Deals Portal. To refresh it, re-export the portal feed and replace
+- The server reads `feed.json`, a snapshot exported from the
+  ManeDeals portal. To refresh it, re-export the portal feed and replace
   `feed.json` (then redeploy or restart). If the `FEED_URL`
   environment variable points at a hosted copy of the feed, the server
   fetches it at startup and falls back to the local file on any error.
 
 ## Connect a client
 
-Remote endpoint (after deploying, see below):
+Remote endpoint (the live server):
 
 ```
-https://agent-deals.lyons4433.workers.dev/mcp
+https://manedeals.com/mcp
 ```
 
 Claude Code:
 
 ```bash
-claude mcp add --transport http agent-deals https://agent-deals.lyons4433.workers.dev/mcp
+claude mcp add --transport http manedeals https://manedeals.com/mcp
 ```
 
 Cursor, Claude (custom connector), and other MCP clients: add a remote
 MCP server with the endpoint URL above — no headers or API key needed.
+For clients that take a JSON config:
+
+```json
+{
+  "mcpServers": {
+    "manedeals": {
+      "url": "https://manedeals.com/mcp"
+    }
+  }
+}
+```
 
 Local run:
 
@@ -70,16 +87,14 @@ python server.py   # listens on 0.0.0.0:$PORT (default 7860)
 Four additions make the catalog findable by agents that were never
 told about this server. Each is honest about its reach.
 
-- **A2A agent card** (`agent-card.json`, served by the server at
-  `/.well-known/agent-card.json`). A machine-readable card in the
-  Agent2Agent protocol (v1.0) describing the catalog and its three
-  skills (`search_deals`, `list_products`, `get_feed`). Registries
-  and other agents can fetch the card from the well-known path and
-  match on skills and tags. When the `PUBLIC_BASE_URL` environment
-  variable is set on the server, the card's URLs are rewritten to
-  that base; otherwise the card is served as shipped (with its
-  `PLACEHOLDER` host until deploy time).
-- **A2A endpoint** (`POST /a2a` on the same server). A JSON-RPC
+- **A2A agent card** (served by the live server at
+  https://manedeals.com/.well-known/agent-card.json). A machine-readable
+  card in the Agent2Agent protocol (v1.0) describing the catalog and
+  its four skills (`search_deals`, `list_products`, `get_feed`,
+  `track_product`). Registries and other agents can fetch the card
+  from the well-known path and match on skills and tags. (This repo
+  ships a snapshot, `agent-card.json`, for the Python implementation.)
+- **A2A endpoint** (`POST https://manedeals.com/a2a`). A JSON-RPC
   endpoint implementing the A2A send-message call (both the
   `message/send` and `SendMessage` method names). The first text part
   of the incoming message is treated as a product query and answered
@@ -105,20 +120,21 @@ The MCP Registry and directory listings in `LISTINGS.md` remain the
 channel for agents whose users connect tools by hand. The discovery
 layer is what exists for agents that go looking on their own.
 
-## Deploy to Hugging Face Spaces (free)
+## Live deployment
 
-1. Create a free account at https://huggingface.co/join
-2. Create a new Space: SDK **Docker**, visibility **Public**.
-3. Push this repository's files (`server.py`, `feed.json`,
-   `agent-card.json`, `requirements.txt`, `Dockerfile`) to the Space
-   repo, or point the Space at this GitHub repo.
-4. The Space builds the Dockerfile and serves the MCP endpoint at
-   `https://agent-deals.lyons4433.workers.dev/mcp`, the agent card at
-   `https://agent-deals.lyons4433.workers.dev/.well-known/agent-card.json`,
-   and the A2A endpoint at `https://agent-deals.lyons4433.workers.dev/a2a`.
-   Set the Space variable `PUBLIC_BASE_URL` to
-   `https://agent-deals.lyons4433.workers.dev` so the served agent card
-   carries the live URLs.
+The production server runs as a Cloudflare Worker at manedeals.com:
+
+- MCP endpoint: `https://manedeals.com/mcp`
+- A2A endpoint: `https://manedeals.com/a2a`
+- Agent card: `https://manedeals.com/.well-known/agent-card.json`
+
+The Python implementation in this repo (`server.py`) is the portable
+build of the same server. To self-host it — for example on a free
+Hugging Face Space (SDK **Docker**, visibility **Public**) — push this
+repository's files (`server.py`, `feed.json`, `agent-card.json`,
+`requirements.txt`, `Dockerfile`) to the host, and set the
+`PUBLIC_BASE_URL` variable to wherever it is hosted so the served
+agent card carries the live URLs.
 
 ## Files
 
@@ -134,8 +150,8 @@ layer is what exists for agents that go looking on their own.
   skeleton.
 - `requirements.txt` — Python dependencies.
 - `Dockerfile` — container build for Hugging Face Spaces (Docker SDK).
-- `server.json` — manifest for the official MCP Registry (replace the
-  `PLACEHOLDER` tokens before publishing).
+- `server.json` — manifest for the official MCP Registry
+  (name `io.github.lyons4433/agent-deals`, published as ManeDeals).
 - `LISTINGS.md` — launch checklist for the directories and the A2A
   registries.
 
