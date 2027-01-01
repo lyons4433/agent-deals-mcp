@@ -20,9 +20,13 @@ structured data.
 | `list_products` | — | Every tracked product: name, brand, category, lowest retail price, lowest eBay price. |
 | `get_feed` | — | The full catalog feed, exactly as stored in `feed.json`. |
 | `track_product` | `query` (string, required); `brand`, `note`, `email` (optional) | Requests that a product not yet in the catalog be tracked. The request is queued — nothing is added instantly — and screened during the daily price check; if screened retail and eBay offers are found, the product is added (up to 200 tracked products). Returns `already_tracked`, `already_requested`, or `queued`. An optional email is used for exactly one notification if the product is added, and then deleted; no confirmation email is sent when the request is queued. |
+| `watch_product` | `product` (string, required); `target_price` (number), `alert_on_drop` (boolean), `webhook_url` (string, https) — at least one trigger required | Places a price watch on a product already in the catalog. The watch is evaluated at each daily price check and fires an alert when the product's best price falls to the target price or below (re-arming if the price rises back above it), and/or on any new low. Returns a `watch_id`. |
+| `get_watch_alerts` | `watch_id` (string) | A watch's status, trigger, baseline and current best prices, and every alert it has fired (time, previous best, new best, best offer's seller, lane, and link). Polling this tool is the reliable way to receive alerts; webhook delivery is best-effort only. |
+| `cancel_watch` | `watch_id` (string) | Cancels a price watch. It stops being evaluated at the next daily price check; its alerts stay readable via `get_watch_alerts` for 7 days after cancellation. |
 
-The first three tools are read-only. `track_product` is the one
-write: it queues a tracking request and changes nothing else.
+The first three tools are read-only. `track_product` queues a
+tracking request, and the three watch tools create, read, and
+cancel price watches — none of them changes the catalog itself.
 
 ## Purchase model
 
@@ -90,8 +94,9 @@ told about this server. Each is honest about its reach.
 - **A2A agent card** (served by the live server at
   https://manedeals.com/.well-known/agent-card.json). A machine-readable
   card in the Agent2Agent protocol (v1.0) describing the catalog and
-  its four skills (`search_deals`, `list_products`, `get_feed`,
-  `track_product`). Registries and other agents can fetch the card
+  its seven skills (`search_deals`, `list_products`, `get_feed`,
+  `track_product`, `watch_product`, `get_watch_alerts`,
+  `cancel_watch`). Registries and other agents can fetch the card
   from the well-known path and match on skills and tags. (This repo
   ships a snapshot, `agent-card.json`, for the Python implementation.)
 - **A2A endpoint** (`POST https://manedeals.com/a2a`). A JSON-RPC
