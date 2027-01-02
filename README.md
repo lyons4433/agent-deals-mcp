@@ -1,16 +1,13 @@
-# ManeDeals — MCP Server
+# ManeDeals — price comparison for AI agents, with price watches
 
-ManeDeals — Price comparison for AI agents. Find the best price and best deals on products across screened retailers and eBay: checked prices, compared offers, and one clear best pick. Agents recommend, humans buy.
+Most deal servers answer one question: "what does this cost right now?" ManeDeals also answers the two that come after it — "tell me when it gets cheaper" and "what changed since I last looked?"
+
+Set a **price watch** on any catalog product (a target price, or an alert on any new low) and poll for alerts, or leave a webhook. Call **`get_changes`** with a timestamp and get back only the diff: price drops, rises, new products, delisted items. Underneath is the expected core — search with structured filters (max price, category, condition, retail-vs-eBay lane), batch search, a daily-refreshed feed, and a request queue for products not yet tracked: 37 products, 238 offers across screened retailers and eBay, re-checked daily.
+
+Agents recommend; humans click through and buy on the seller's site. ManeDeals never sells anything or takes payment — that split is deliberate, and it's what keeps the eBay side within eBay's rules.
 
 **Website:** https://manedeals.com — the human-facing price board.
 **Listed on mcpservers.org:** https://mcpservers.org/servers/lyons4433/agent-deals-mcp
-
-An MCP server that serves a small, human-curated catalog of tracked
-products with current price offers from screened retail sellers and
-eBay listings. It is the machine-readable companion to the ManeDeals
-website: ManeDeals tracks products and checks prices daily; this
-server hands the resulting offers to any MCP-compatible agent as
-structured data.
 
 ## Tools
 
