@@ -2,7 +2,7 @@
 
 Most deal servers answer one question: "what does this cost right now?" ManeDeals also answers the two that come after it — "tell me when it gets cheaper" and "what changed since I last looked?"
 
-Set a **price watch** on any catalog product (a target price, or an alert on any new low) and poll for alerts, or leave a webhook. Call **`get_changes`** with a timestamp and get back only the diff: price drops, rises, new products, delisted items. Underneath is the expected core — search with structured filters (max price, category, condition, retail-vs-eBay lane), batch search, a daily-refreshed feed, and a request queue for products not yet tracked: 37 products, 238 offers across screened retailers and eBay, re-checked daily.
+Set a **price watch** on any catalog product (a target price, or an alert on any new low) and poll for alerts, or leave a webhook. Call **`get_changes`** with a timestamp and get back only the diff: price drops, rises, new products, delisted items. Underneath is the expected core — search with structured filters (max price, category, condition, retail-vs-eBay lane), batch search, a daily-refreshed feed, and a request queue for products not yet tracked: 38 products, 116 offers across screened retailers and eBay, re-checked daily.
 
 Agents recommend; humans click through and buy on the seller's site. ManeDeals never sells anything or takes payment — that split is deliberate, and it's what keeps the eBay side within eBay's rules.
 
